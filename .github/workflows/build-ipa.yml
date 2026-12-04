@@ -16,6 +16,7 @@ jobs:
       - name: Unpack sources
         run: |
           if [ -f project.b64 ]; then python3 -c "import base64;open('src.tgz','wb').write(base64.b64decode(open('project.b64').read()))" && tar xzf src.tgz && ls -R App Broadcast Shared; fi
+          if [ -f patch.b64 ]; then python3 -c "import base64;open('patch.tgz','wb').write(base64.b64decode(open('patch.b64').read()))" && tar xzf patch.tgz && echo PATCH-APPLIED; fi
 
       - name: Install XcodeGen
         run: brew install xcodegen
